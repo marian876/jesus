@@ -13,7 +13,7 @@ const VALID_MINI_JESUS_CODES = [
 const HISTORICAL_EVENTS = [
   {
     id: "belen",
-    era: "Año ~4 a.C. · Belén de Judea",
+    era: "Belén de Judea",
     title: "El Nacimiento en Belén",
     reference: "Lucas 2:1-20",
     summary:
@@ -27,7 +27,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "jordan",
-    era: "Año ~27 d.C. · Río Jordán",
+    era: "Río Jordán",
     title: "El Bautismo en el Jordán",
     reference: "Mateo 3:13-17",
     summary:
@@ -41,7 +41,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "sermon-monte",
-    era: "Año ~28 d.C. · Galilea",
+    era: "Galilea",
     title: "El Sermón del Monte y las Bienaventuranzas",
     reference: "Mateo 5:1-12",
     summary:
@@ -55,7 +55,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "buen-samaritano",
-    era: "Año ~29 d.C. · Camino a Jericó",
+    era: "Camino a Jericó",
     title: "Parábola del Buen Samaritano",
     reference: "Lucas 10:25-37",
     summary:
@@ -69,7 +69,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "panes",
-    era: "Año ~29 d.C. · Betsaida",
+    era: "Betsaida",
     title: "La Multiplicación de los Panes",
     reference: "Juan 6:1-14",
     summary:
@@ -83,7 +83,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "ultima-cena",
-    era: "Año ~30 d.C. · Jerusalén",
+    era: "Jerusalén",
     title: "La Última Cena y el Mandamiento Nuevo",
     reference: "Juan 13:1-17, 34-35",
     summary:
@@ -97,7 +97,7 @@ const HISTORICAL_EVENTS = [
   },
   {
     id: "resurreccion",
-    era: "Año ~30 d.C. · Jerusalén y Galilea",
+    era: "Jerusalén y Galilea",
     title: "Resurrección y Camino de Esperanza",
     reference: "Lucas 24:1-35",
     summary:
