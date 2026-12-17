@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Enseñanzas de Jesús — Recorrido Histórico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth / Onboarding Screen -->
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-card">
+        <div class="auth-badge">Edición Especial</div>
+        <div class="auth-emblem" aria-hidden="true">✦</div>
+        <h1 class="auth-title">Las Enseñanzas de Jesús</h1>
+        <p class="auth-subtitle">
+          Activa tu código único para iniciar un recorrido histórico por sus
+          palabras, enseñanzas y reflexiones.
+        </p>
+
+        <div class="auth-tabs" role="tablist">
+          <button
+            type="button"
+            class="auth-tab active"
+            data-tab="register"
+            role="tab"
+            aria-selected="true"
+          >
+            Activar Código
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            data-tab="login"
+            role="tab"
+            aria-selected="false"
+          >
+            Iniciar Sesión
+          </button>
+        </div>
+
+        <!-- Register with Mini Jesús Code -->
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="reg-code">Código de Acceso</label>
+            <input
+              type="text"
+              id="reg-code"
+              placeholder="Ej: JESUS-2026-001"
+              required
+              autocomplete="off"
+            />
+            <small class="form-hint">
+              Códigos de prueba: <code>JESUS-2026-001</code>, <code>PAZ-777</code>, <code>LUZ-333</code>
+            </small>
+          </div>
+          <div class="form-group">
+            <label for="reg-name">Tu Nombre</label>
+            <input
+              type="text"
+              id="reg-name"
+              placeholder="¿Cómo te llamas?"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Correo Electrónico</label>
+            <input
+              type="email"
+              id="reg-email"
+              placeholder="tu@correo.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input
+              type="password"
+              id="reg-password"
+              placeholder="Mínimo 4 caracteres"
+              minlength="4"
+              required
+            />
+          </div>
+          <p id="register-error" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">
+            Activar Código y Entrar
+          </button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" hidden>
+          <div class="form-group">
+            <label for="login-email">Correo Electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="tu@correo.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Tu contraseña"
+              required
+            />
+          </div>
+          <p id="login-error" class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">
+            Ingresar a mi Recorrido
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main App Shell -->
+    <div id="main-shell" class="main-shell" hidden>
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-icon">✦</span>
+          <div>
+            <span class="brand-name">Las Enseñanzas de Jesús</span>
+            <span id="user-code-badge" class="code-pill"></span>
+          </div>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Navegación principal">
+          <button type="button" class="nav-btn active" data-view="timeline">
+            Recorrido Histórico
+          </button>
+          <button type="button" class="nav-btn" data-view="journal">
+            Mis Reflexiones
+          </button>
+          <button type="button" class="nav-btn" data-view="community">
+            Grupo y Comunidad
+          </button>
+        </nav>
+
+        <div class="topbar-user">
+          <span id="user-greeting" class="user-greeting"></span>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- View 1: Historical Timeline -->
+        <section id="view-timeline" class="view-section">
+          <div class="hero-banner">
+            <p class="hero-eyebrow">Camino de Vida y Sabiduría</p>
+            <h2>Recorrido Histórico por las Enseñanzas de Jesús</h2>
+            <p class="hero-desc">
+              Explora cada momento clave de su historia, lee la enseñanza y guarda
+              tu reflexión personal o compártela con tu grupo.
+            </p>
+          </div>
+
+          <div id="timeline-grid" class="timeline-grid"></div>
+        </section>
+
+        <!-- View 2: Event Detail & Reflection -->
+        <section id="view-detail" class="view-section" hidden>
+          <button type="button" id="back-to-timeline" class="btn btn-ghost back-btn">
+            ← Volver al Recorrido
+          </button>
+
+          <article id="event-detail-card" class="detail-card"></article>
+
+          <section class="reflection-box">
+            <h3>Tu Reflexión sobre este Evento</h3>
+            <p class="reflection-subtitle">
+              Escribe lo que esta enseñanza despierta en ti. Puedes guardarla en
+              tu diario privado o compartirla con tu grupo.
+            </p>
+
+            <form id="reflection-form">
+              <textarea
+                id="reflection-text"
+                rows="4"
+                placeholder="¿Qué te deja esta lectura hoy?..."
+                required
+              ></textarea>
+
+              <div class="reflection-controls">
+                <div class="visibility-toggle" role="radiogroup" aria-label="Visibilidad">
+                  <label class="vis-option">
+                    <input type="radio" name="visibility" value="private" checked />
+                    <span>🔒 Privada (solo yo)</span>
+                  </label>
+                  <label class="vis-option">
+                    <input type="radio" name="visibility" value="group" />
+                    <span>🤝 Compartir en Grupo</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Guardar Reflexión
+                </button>
+              </div>
+            </form>
+
+            <div id="event-reflections-list" class="reflections-list"></div>
+          </section>
+        </section>
+
+        <!-- View 3: My Private & Shared Journal -->
+        <section id="view-journal" class="view-section" hidden>
+          <div class="section-header">
+            <h2>Mis Reflexiones</h2>
+            <p>Tu diario espiritual personal con todas tus notas guardadas.</p>
+          </div>
+          <div id="my-journal-list" class="reflections-list"></div>
+        </section>
+
+        <!-- View 4: Community / Group Sharing -->
+        <section id="view-community" class="view-section" hidden>
+          <div class="section-header">
+            <h2>Grupo y Comunidad</h2>
+            <p>
+              Comparte lecturas y reflexiones con tu círculo de familia, amigos o
+              parroquia.
+            </p>
+          </div>
+
+          <div class="group-bar">
+            <div>
+              <span class="group-label">Grupo actual:</span>
+              <strong id="current-group-name">GRUPO-FE-2026</strong>
+            </div>
+            <form id="group-join-form" class="group-join-form">
+              <input
+                type="text"
+                id="group-code-input"
+                placeholder="Código de grupo (ej: FAMILIA-PAZ)"
+              />
+              <button type="submit" class="btn btn-secondary btn-sm">
+                Cambiar / Unirse
+              </button>
+            </form>
+          </div>
+
+          <div id="community-feed" class="reflections-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
