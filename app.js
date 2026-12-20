@@ -185,6 +185,9 @@ function switchView(viewName) {
   if (viewName === "timeline") {
     document.getElementById("view-timeline").hidden = false;
     renderTimeline();
+  } else if (viewName === "map") {
+    document.getElementById("view-map").hidden = false;
+    renderMap();
   } else if (viewName === "detail") {
     document.getElementById("view-detail").hidden = false;
   } else if (viewName === "journal") {
@@ -380,4 +383,76 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+// --- Mapa de Tierra Santa ---
+let selectedMapId = "capernaum";
+
+function renderMap() {
+  const pinsLayer = document.getElementById("map-pins-layer");
+  if (!pinsLayer) return;
+
+  pinsLayer.innerHTML = MAP_LOCATIONS.map((loc) => {
+    const isActive = loc.id === selectedMapId;
+    return `
+      <g class="map-pin ${isActive ? "active" : ""}" data-loc="${loc.id}">
+        <circle class="pin-dot" cx="${loc.x}" cy="${loc.y}" r="${isActive ? 10 : 7.5}"></circle>
+        <text class="pin-label" x="${loc.x + 12}" y="${loc.y + 4}">${loc.name}</text>
+      </g>
+    `;
+  }).join("");
+
+  pinsLayer.querySelectorAll(".map-pin").forEach((pin) => {
+    pin.addEventListener("click", () => {
+      selectedMapId = pin.dataset.loc;
+      renderMap();
+    });
+  });
+
+  renderMapDetail(selectedMapId);
+}
+
+function renderMapDetail(locId) {
+  const panel = document.getElementById("map-detail-panel");
+  const loc = MAP_LOCATIONS.find((l) => l.id === locId);
+  if (!panel || !loc) return;
+
+  const relatedButtons = loc.relatedEventIds
+    .map((evId) => HISTORICAL_EVENTS.find((e) => e.id === evId))
+    .filter(Boolean)
+    .map(
+      (ev) =>
+        `<button type="button" class="btn btn-secondary btn-sm map-event-link" data-ev="${ev.id}">📖 ${ev.title}</button>`
+    )
+    .join("");
+
+  panel.innerHTML = `
+    <div class="event-era">${loc.region}</div>
+    <h3>${loc.name}</h3>
+
+    <div class="detail-section">
+      <h4>Milagros y Hechos según los Evangelios</h4>
+      <ul class="map-miracles-list">
+        ${loc.miracles.map((m) => `<li>${m}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="detail-section">
+      <h4>Palabras de Jesús en este lugar</h4>
+      <blockquote class="teaching-quote" style="margin-top:0.5rem;">${loc.sayings}</blockquote>
+    </div>
+
+    ${
+      relatedButtons
+        ? `<div class="detail-section">
+            <h4>Lecturas relacionadas en el Recorrido</h4>
+            <div class="map-related-links">${relatedButtons}</div>
+          </div>`
+        : ""
+    }
+  `;
+
+  panel.querySelectorAll(".map-event-link").forEach((btn) => {
+    btn.addEventListener("click", () => openEventDetail(btn.dataset.ev));
+  });
 }

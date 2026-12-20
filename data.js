@@ -244,3 +244,110 @@ const INITIAL_GROUP_REFLECTIONS = [
     createdAt: "2026-12-17T09:15:00.000Z"
   }
 ];
+
+// Lugares bíblicos en el mapa de Tierra Santa (coordenadas sobre SVG 420x560)
+const MAP_LOCATIONS = [
+  {
+    id: "cana",
+    name: "Caná de Galilea",
+    region: "Galilea",
+    x: 235,
+    y: 112,
+    miracles: [
+      "Primer milagro: convirtió el agua en vino en las bodas (Juan 2:1-11).",
+      "Sanó a distancia al hijo de un oficial del rey que estaba en Capernaúm (Juan 4:46-54)."
+    ],
+    sayings: "«Llenen estas tinajas de agua... Sáquenlo ahora y llévenlo al maestresala.» (Juan 2:7-8)",
+    relatedEventIds: []
+  },
+  {
+    id: "nazaret",
+    name: "Nazaret",
+    region: "Galilea",
+    x: 222,
+    y: 138,
+    miracles: [
+      "Lugar donde creció Jesús junto a María y José (Lucas 2:39-40)."
+    ],
+    sayings: "En la sinagoga leyó a Isaías y dijo: «Hoy se ha cumplido esta Escritura delante de ustedes.» (Lucas 4:21)",
+    relatedEventIds: ["vengan-a-mi"]
+  },
+  {
+    id: "capernaum",
+    name: "Capernaúm y Mar de Galilea",
+    region: "Galilea",
+    x: 282,
+    y: 96,
+    miracles: [
+      "Calmó la tempestad en el mar (Marcos 4:35-41).",
+      "Caminó sobre las aguas (Mateo 14:22-33).",
+      "Sanó al paralítico bajado por el techo (Marcos 2:1-12) y a la suegra de Pedro (Mateo 8:14-15)."
+    ],
+    sayings: "«¡Calla, enmudece!» al viento y al mar; y «Tus pecados te son perdonados.»",
+    relatedEventIds: ["sermon-monte", "sembrador", "perdon-setenta", "casa-roca"]
+  },
+  {
+    id: "betsaida",
+    name: "Betsaida",
+    region: "Galilea",
+    x: 312,
+    y: 92,
+    miracles: [
+      "Multiplicación de los cinco panes y dos peces para cinco mil personas (Lucas 9:10-17, Juan 6:1-14).",
+      "Sanó a un ciego tocando sus ojos (Marcos 8:22-26)."
+    ],
+    sayings: "«Denles ustedes de comer.» (Lucas 9:13)",
+    relatedEventIds: ["panes"]
+  },
+  {
+    id: "sicar",
+    name: "Sicar (Pozo de Jacob)",
+    region: "Samaria",
+    x: 228,
+    y: 235,
+    miracles: [
+      "Reveló a la mujer samaritana su vida entera y muchos en la ciudad creyeron en Él (Juan 4:1-42)."
+    ],
+    sayings: "«El que beba del agua que yo le daré, no tendrá sed jamás.» (Juan 4:14)",
+    relatedEventIds: []
+  },
+  {
+    id: "jerico",
+    name: "Jericó y Río Jordán",
+    region: "Judea / Valle del Jordán",
+    x: 284,
+    y: 345,
+    miracles: [
+      "Sanó al ciego Bartimeo a la salida de Jericó (Marcos 10:46-52).",
+      "En el Jordán fue bautizado por Juan y se abrió el cielo (Mateo 3:13-17)."
+    ],
+    sayings: "«Tu fe te ha salvado» a Bartimeo; y en casa de Zaqueo: «Hoy ha venido la salvación a esta casa.» (Lucas 19:9)",
+    relatedEventIds: ["jordan", "buen-samaritano"]
+  },
+  {
+    id: "jerusalen",
+    name: "Jerusalén",
+    region: "Judea",
+    x: 235,
+    y: 375,
+    miracles: [
+      "Sanó al paralítico en el estanque de Betesda (Juan 5:1-9).",
+      "Dio vista al ciego de nacimiento en el estanque de Siloé (Juan 9:1-7).",
+      "Su Resurrección al tercer día (Lucas 24)."
+    ],
+    sayings: "«Un mandamiento nuevo les doy: que se amen los unos a los otros» y «Yo soy el camino, y la verdad, y la vida.»",
+    relatedEventIds: ["ultima-cena", "yo-soy-camino", "vid-verdadera", "resurreccion"]
+  },
+  {
+    id: "belen",
+    name: "Belén de Judea",
+    region: "Judea",
+    x: 226,
+    y: 405,
+    miracles: [
+      "Nacimiento de Jesús anunciado por ángeles a los pastores (Lucas 2:1-20)."
+    ],
+    sayings: "«¡Gloria a Dios en las alturas, y en la tierra paz, buena voluntad para con los hombres!» (Lucas 2:14)",
+    relatedEventIds: ["belen"]
+  }
+];
