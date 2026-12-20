@@ -108,6 +108,118 @@ const HISTORICAL_EVENTS = [
       "Ninguna pérdida o tristeza tiene la última palabra. La esperanza renace cuando caminamos acompañados y compartimos el pan en comunidad.",
     quote:
       "«¿No ardía nuestro corazón dentro de nosotros mientras nos hablaba en el camino?»"
+  },
+  {
+    id: "sembrador",
+    era: "Orillas del Mar de Galilea",
+    title: "Parábola del Sembrador",
+    reference: "Mateo 13:1-23",
+    summary:
+      "La semilla de la palabra cae en distintos terrenos, mostrando cómo responde cada corazón.",
+    context:
+      "Sentado en una barca frente a la multitud reunida en la playa, Jesús enseñó mediante esta parábola por qué una misma palabra da fruto abundante en unos y se pierde en otros.",
+    teaching:
+      "No basta con escuchar la palabra; es necesario cuidarla, profundizar en ella y dejar que eche raíces en un corazón dispuesto y perseverante.",
+    quote:
+      "«El que tiene oídos para oír, oiga.»"
+  },
+  {
+    id: "mostaza-levadura",
+    era: "Galilea",
+    title: "El Grano de Mostaza y la Levadura",
+    reference: "Mateo 13:31-33",
+    summary:
+      "El Reino de Dios comienza pequeño e invisible, pero crece hasta transformarlo todo.",
+    context:
+      "Para explicar cómo actúa el Reino de los Cielos en la historia y en la vida diaria, Jesús usó dos imágenes cotidianas: la semilla más pequeña del huerto y un poco de levadura en la masa.",
+    teaching:
+      "Los gestos pequeños de fe, bondad y verdad tienen una fuerza transformadora inmensa cuando se siembran con constancia.",
+    quote:
+      "«El reino de los cielos es semejante al grano de mostaza, que un hombre tomó y sembró en su campo.»"
+  },
+  {
+    id: "oveja-perdida",
+    era: "Judea y Perea",
+    title: "La Oveja Perdida y el Hijo Pródigo",
+    reference: "Lucas 15:1-32",
+    summary:
+      "El gozo inmenso de Dios por cada persona que regresa a casa.",
+    context:
+      "Criticado por acercarse a recaudadores de impuestos y pecadores, Jesús respondió con tres parábolas sobre lo perdido y hallado: la oveja, la moneda y el hijo que vuelve al padre.",
+    teaching:
+      "Nadie está demasiado lejos para ser amado ni perdonado. Dios sale al encuentro de quien se extravía y celebra su regreso.",
+    quote:
+      "«Habrá más gozo en el cielo por un pecador que se arrepiente, que por noventa y nueve justos.»"
+  },
+  {
+    id: "casa-roca",
+    era: "Galilea · Sermón del Monte",
+    title: "La Casa sobre la Roca",
+    reference: "Mateo 7:24-27",
+    summary:
+      "La diferencia entre solo escuchar las palabras de Jesús y ponerlas en práctica.",
+    context:
+      "Al concluir el Sermón del Monte, Jesús comparó la vida de cada persona con una casa construida sobre roca firme o sobre arena frente a la llegada de las lluvias y los vientos.",
+    teaching:
+      "Las pruebas llegan para todos, pero quien edifica su vida obedeciendo y practicando las enseñanzas de Jesús permanece firme.",
+    quote:
+      "«Cualquiera, pues, que me oye estas palabras, y las hace, le compararé a un hombre prudente, que edificó su casa sobre la roca.»"
+  },
+  {
+    id: "perdon-setenta",
+    era: "Capernaúm",
+    title: "El Perdón sin Límites",
+    reference: "Mateo 18:21-35",
+    summary:
+      "La respuesta de Jesús a Pedro sobre cuántas veces debemos perdonar.",
+    context:
+      "Pedro preguntó si bastaba con perdonar hasta siete veces. Jesús respondió con la parábola de los dos deudores para mostrar la medida de la misericordia.",
+    teaching:
+      "El perdón no lleva cuentas ni se agota; quienes hemos recibido misericordia estamos llamados a perdonar de corazón.",
+    quote:
+      "«No te digo hasta siete, sino aun hasta setenta veces siete.»"
+  },
+  {
+    id: "yo-soy-camino",
+    era: "Jerusalén · Aposento Alto",
+    title: "El Camino, la Verdad y la Vida",
+    reference: "Juan 14:1-7",
+    summary:
+      "Palabras de consuelo y dirección para los discípulos antes de la cruz.",
+    context:
+      "Viendo turbados a sus discípulos ante el anuncio de su partida, Jesús les aseguró que iba a preparar lugar para ellos y que ya conocían el camino.",
+    teaching:
+      "En medio de la incertidumbre y el temor, la paz verdadera nace de confiar en Jesús como guía y fuente de vida.",
+    quote:
+      "«Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.»"
+  },
+  {
+    id: "vid-verdadera",
+    era: "Jerusalén · Discurso de Despedida",
+    title: "La Vid Verdadera y los Pámpanos",
+    reference: "Juan 15:1-12",
+    summary:
+      "Permanecer unidos a Jesús para dar fruto que perdure.",
+    context:
+      "En su última noche con los suyos, Jesús usó la imagen de la vid y sus ramas para explicar cómo se sostiene la vida espiritual después de su partida.",
+    teaching:
+      "Una vida fecunda en amor, gozo y paz no se logra por esfuerzo aislado, sino permaneciendo unidos a Cristo y a su palabra.",
+    quote:
+      "«Permanezcan en mí, y yo en ustedes. Como el pámpano no puede llevar fruto por sí mismo, si no permanece en la vid, así tampoco ustedes, si no permanecen en mí.»"
+  },
+  {
+    id: "vengan-a-mi",
+    era: "Galilea",
+    title: "Descanso para los Cansados",
+    reference: "Mateo 11:28-30",
+    summary:
+      "Una invitación abierta a entregar las cargas y hallar paz en Jesús.",
+    context:
+      "Frente a una época marcada por exigencias religiosas pesadas y sufrimiento cotidiano, Jesús ofreció un refugio cercano a toda la gente.",
+    teaching:
+      "La fe en Jesús no es una carga aplastante, sino un aprendizaje de mansedumbre y humildad que trae descanso al alma.",
+    quote:
+      "«Vengan a mí todos los que están trabajados y cargados, y yo los haré descansar.»"
   }
 ];
 
