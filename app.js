@@ -342,45 +342,88 @@ function stopSpeech() {
 // --- Recorrido Ilustrado ---
 function renderTimeline() {
   const grid = document.getElementById("timeline-grid");
+  const moreSection = document.getElementById("more-stories-section");
+  const moreGrid = document.getElementById("more-stories-grid");
   const reflections = getReflections();
   const stars = getUserStars();
   updateStarsProgress();
 
-  grid.innerHTML = HISTORICAL_EVENTS.map((ev) => {
-    const count = reflections.filter(
-      (r) =>
-        r.eventId === ev.id &&
-        (r.authorEmail === currentUser.email || r.visibility === "group")
-    ).length;
-    const hasStar = stars.includes(ev.id);
+  const illustrated = HISTORICAL_EVENTS.filter((ev) => Boolean(ev.image));
+  const textOnly = HISTORICAL_EVENTS.filter((ev) => !ev.image);
 
-    return `
-      <article class="event-card theme-${ev.color || "gold"}" data-id="${ev.id}">
-        <div class="event-card-art">
-          <img src="${ev.image}" alt="${escapeHtml(ev.imageAlt)}" loading="lazy" />
-          <span class="event-card-emoji" aria-hidden="true">${ev.emoji || "✨"}</span>
-          <span class="event-card-star ${hasStar ? "earned" : ""}" aria-label="${hasStar ? "Historia leída" : "Por leer"}">
-            ${hasStar ? "⭐ Leída" : "☆ Leer"}
-          </span>
-        </div>
-        <div class="event-card-body">
-          <div>
-            <span class="event-era">${ev.era}</span>
-            <h3>${ev.title}</h3>
-            <p>${ev.summary}</p>
+  grid.innerHTML = illustrated
+    .map((ev) => {
+      const count = reflections.filter(
+        (r) =>
+          r.eventId === ev.id &&
+          (r.authorEmail === currentUser.email || r.visibility === "group")
+      ).length;
+      const hasStar = stars.includes(ev.id);
+
+      return `
+        <article class="event-card theme-${ev.color || "gold"}" data-id="${ev.id}">
+          <div class="event-card-art">
+            <img src="${ev.image}" alt="${escapeHtml(ev.imageAlt)}" loading="lazy" />
+            <span class="event-card-emoji" aria-hidden="true">${ev.emoji || "✨"}</span>
+            <span class="event-card-star ${hasStar ? "earned" : ""}" aria-label="${hasStar ? "Historia leída" : "Por leer"}">
+              ${hasStar ? "⭐ Leída" : "☆ Leer"}
+            </span>
           </div>
-          <div class="event-meta">
-            <span>📖 ${ev.reference}</span>
-            <span>${count} ${count === 1 ? "nota" : "notas"} →</span>
+          <div class="event-card-body">
+            <div>
+              <span class="event-era">${ev.era}</span>
+              <h3>${ev.title}</h3>
+              <p>${ev.summary}</p>
+            </div>
+            <div class="event-meta">
+              <span>📖 ${ev.reference}</span>
+              <span>${count} ${count === 1 ? "nota" : "notas"} →</span>
+            </div>
           </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+        </article>
+      `;
+    })
+    .join("");
 
   grid.querySelectorAll(".event-card").forEach((card) => {
     card.addEventListener("click", () => openEventDetail(card.dataset.id));
   });
+
+  if (moreSection && moreGrid) {
+    moreSection.hidden = textOnly.length === 0;
+    moreGrid.innerHTML = textOnly
+      .map((ev) => {
+        const count = reflections.filter(
+          (r) =>
+            r.eventId === ev.id &&
+            (r.authorEmail === currentUser.email || r.visibility === "group")
+        ).length;
+        const hasStar = stars.includes(ev.id);
+
+        return `
+          <article class="mini-story-card theme-${ev.color || "gold"}" data-id="${ev.id}">
+            <div class="mini-story-top">
+              <span class="mini-story-emoji" aria-hidden="true">${ev.emoji || "✨"}</span>
+              <span class="event-card-star mini-star ${hasStar ? "earned" : ""}">
+                ${hasStar ? "⭐ Leída" : "☆ Leer"}
+              </span>
+            </div>
+            <span class="event-era">${ev.era}</span>
+            <h4>${ev.title}</h4>
+            <p>${ev.summary}</p>
+            <div class="event-meta">
+              <span>📖 ${ev.reference}</span>
+              <span>${count} ${count === 1 ? "nota" : "notas"} →</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    moreGrid.querySelectorAll(".mini-story-card").forEach((card) => {
+      card.addEventListener("click", () => openEventDetail(card.dataset.id));
+    });
+  }
 }
 
 function openEventDetail(eventId) {
@@ -392,9 +435,16 @@ function openEventDetail(eventId) {
 
   const detailCard = document.getElementById("event-detail-card");
   detailCard.innerHTML = `
-    <div class="detail-illustration-wrap">
-      <img src="${ev.image}" alt="${escapeHtml(ev.imageAlt)}" class="detail-illustration" />
-    </div>
+    ${
+      ev.image
+        ? `<div class="detail-illustration-wrap">
+            <img src="${ev.image}" alt="${escapeHtml(ev.imageAlt)}" class="detail-illustration" />
+          </div>`
+        : `<div class="detail-ribbon theme-${ev.color || "gold"}">
+            <span class="detail-ribbon-emoji" aria-hidden="true">${ev.emoji || "✨"}</span>
+            <p>Cuentito bíblico para leer con mamá</p>
+          </div>`
+    }
     <div class="detail-body theme-${ev.color || "gold"}">
       <div class="detail-header-row">
         <span class="event-era">${ev.emoji || "✨"} ${ev.era}</span>
