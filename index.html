@@ -3,26 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Las Enseñanzas de Jesús — Recorrido Histórico</title>
+  <title>Cuentos de Jesús — Para Leer Juntos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div id="app">
     <!-- Auth / Onboarding Screen -->
     <section id="auth-screen" class="auth-screen">
       <div class="auth-card">
-        <div class="auth-badge">Edición Especial</div>
-        <div class="auth-emblem" aria-hidden="true">✦</div>
+        <div class="auth-cover-wrap">
+          <img
+            src="images/cover.jpg"
+            alt="Jesús sonriendo en un prado lleno de flores y ovejitas"
+            class="auth-cover-img"
+          />
+          <div class="auth-badge">✨ Cuentos Bíblicos</div>
+        </div>
+
         <h1 class="auth-title">Las Enseñanzas de Jesús</h1>
         <p class="auth-subtitle">
-          Activa tu código único para iniciar un recorrido histórico por sus
-          palabras, enseñanzas y reflexiones.
+          Historias ilustradas y tiernas de la Biblia para leer, soñar y
+          conversar juntitos en familia.
         </p>
 
         <div class="auth-tabs" role="tablist">
@@ -33,7 +40,7 @@
             role="tab"
             aria-selected="true"
           >
-            Activar Código
+            🎁 Activar Código
           </button>
           <button
             type="button"
@@ -42,14 +49,14 @@
             role="tab"
             aria-selected="false"
           >
-            Iniciar Sesión
+            💛 Entrar
           </button>
         </div>
 
-        <!-- Register with Mini Jesús Code -->
+        <!-- Register with Code -->
         <form id="register-form" class="auth-form">
           <div class="form-group">
-            <label for="reg-code">Código de Acceso</label>
+            <label for="reg-code">Código de tu librito</label>
             <input
               type="text"
               id="reg-code"
@@ -62,16 +69,16 @@
             </small>
           </div>
           <div class="form-group">
-            <label for="reg-name">Tu Nombre</label>
+            <label for="reg-name">¿Cómo te llamas?</label>
             <input
               type="text"
               id="reg-name"
-              placeholder="¿Cómo te llamas?"
+              placeholder="Tu nombre o el de la peque"
               required
             />
           </div>
           <div class="form-group">
-            <label for="reg-email">Correo Electrónico</label>
+            <label for="reg-email">Correo de mamá o papá</label>
             <input
               type="email"
               id="reg-email"
@@ -91,14 +98,14 @@
           </div>
           <p id="register-error" class="form-error" hidden></p>
           <button type="submit" class="btn btn-primary btn-full">
-            Activar Código y Entrar
+            ✨ ¡Abrir los Cuentos!
           </button>
         </form>
 
         <!-- Login Form -->
         <form id="login-form" class="auth-form" hidden>
           <div class="form-group">
-            <label for="login-email">Correo Electrónico</label>
+            <label for="login-email">Correo de mamá o papá</label>
             <input
               type="email"
               id="login-email"
@@ -117,7 +124,7 @@
           </div>
           <p id="login-error" class="form-error" hidden></p>
           <button type="submit" class="btn btn-primary btn-full">
-            Ingresar a mi Recorrido
+            💛 Ingresar a Leer
           </button>
         </form>
       </div>
@@ -127,25 +134,25 @@
     <div id="main-shell" class="main-shell" hidden>
       <header class="topbar">
         <div class="topbar-brand">
-          <span class="brand-icon">✦</span>
+          <span class="brand-icon" aria-hidden="true">☀️</span>
           <div>
-            <span class="brand-name">Las Enseñanzas de Jesús</span>
+            <span class="brand-name">Cuentos de Jesús</span>
             <span id="user-code-badge" class="code-pill"></span>
           </div>
         </div>
 
         <nav class="topbar-nav" aria-label="Navegación principal">
           <button type="button" class="nav-btn active" data-view="timeline">
-            Recorrido Histórico
+            📖 Historias
           </button>
           <button type="button" class="nav-btn" data-view="map">
-            Mapa de la Época
+            🗺️ Mapita
           </button>
           <button type="button" class="nav-btn" data-view="journal">
-            Mis Reflexiones
+            📔 Cuadernito
           </button>
           <button type="button" class="nav-btn" data-view="community">
-            Grupo y Comunidad
+            👨‍👩‍👧 Familia
           </button>
         </nav>
 
@@ -158,40 +165,76 @@
       </header>
 
       <main class="content-area">
-        <!-- View 1: Historical Timeline -->
+        <!-- View 1: Storybook Timeline -->
         <section id="view-timeline" class="view-section">
           <div class="hero-banner">
-            <p class="hero-eyebrow">Camino de Vida y Sabiduría</p>
-            <h2>Recorrido Histórico por las Enseñanzas de Jesús</h2>
-            <p class="hero-desc">
-              Explora cada momento clave de su historia, lee la enseñanza y guarda
-              tu reflexión personal o compártela con tu grupo.
-            </p>
+            <div class="hero-text">
+              <p class="hero-eyebrow">🌟 Para leer juntitos con mamá</p>
+              <h2>Historias y Palabras de Jesús</h2>
+              <p class="hero-desc">
+                Elige un dibujo bonito para leer una historia de la Biblia,
+                charlar en familia y ganar una estrellita dorada.
+              </p>
+              <div class="stars-progress" aria-live="polite">
+                <span class="stars-badge">
+                  ⭐ <strong id="stars-count">0</strong> de <strong id="stars-total">15</strong> estrellitas ganadas
+                </span>
+                <div class="stars-bar">
+                  <div id="stars-bar-fill" class="stars-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-art">
+              <img
+                src="images/cover.jpg"
+                alt="Jesús con ovejitas en el prado"
+                class="hero-img"
+              />
+            </div>
           </div>
 
           <div id="timeline-grid" class="timeline-grid"></div>
         </section>
 
-        <!-- View 2: Event Detail & Reflection -->
+        <!-- View 2: Story Detail & Mom Reflection -->
         <section id="view-detail" class="view-section" hidden>
-          <button type="button" id="back-to-timeline" class="btn btn-ghost back-btn">
-            ← Volver al Recorrido
-          </button>
+          <div class="detail-topbar">
+            <button type="button" id="back-to-timeline" class="btn btn-secondary btn-sm">
+              ← Ver todas las historias
+            </button>
+            <div class="detail-actions">
+              <button type="button" id="read-aloud-btn" class="btn btn-sky btn-sm">
+                🔊 Leer en voz alta
+              </button>
+              <button type="button" id="star-story-btn" class="btn btn-star btn-sm">
+                ☆ ¡Ganar mi estrellita!
+              </button>
+            </div>
+          </div>
 
           <article id="event-detail-card" class="detail-card"></article>
 
+          <div class="story-nav-row">
+            <button type="button" id="prev-story-btn" class="btn btn-secondary">
+              ← Historia anterior
+            </button>
+            <button type="button" id="next-story-btn" class="btn btn-primary">
+              Siguiente historia →
+            </button>
+          </div>
+
           <section class="reflection-box">
-            <h3>Tu Reflexión sobre este Evento</h3>
+            <h3>📔 Nuestro Cuadernito</h3>
             <p class="reflection-subtitle">
-              Escribe lo que esta enseñanza despierta en ti. Puedes guardarla en
-              tu diario privado o compartirla con tu grupo.
+              Mamá puede anotar aquí lo que más le gustó, lo que dijo o un
+              recuerdo lindo de esta lectura.
             </p>
 
             <form id="reflection-form">
               <textarea
                 id="reflection-text"
-                rows="4"
-                placeholder="¿Qué te deja esta lectura hoy?..."
+                rows="3"
+                placeholder="Hoy le gustó mucho cuando..."
                 required
               ></textarea>
 
@@ -199,16 +242,16 @@
                 <div class="visibility-toggle" role="radiogroup" aria-label="Visibilidad">
                   <label class="vis-option">
                     <input type="radio" name="visibility" value="private" checked />
-                    <span>🔒 Privada (solo yo)</span>
+                    <span>🔒 Solo para nosotras</span>
                   </label>
                   <label class="vis-option">
                     <input type="radio" name="visibility" value="group" />
-                    <span>🤝 Compartir en Grupo</span>
+                    <span>👨‍👩‍👧 Compartir con la familia</span>
                   </label>
                 </div>
 
                 <button type="submit" class="btn btn-primary">
-                  Guardar Reflexión
+                  💾 Guardar nota
                 </button>
               </div>
             </form>
@@ -217,35 +260,38 @@
           </section>
         </section>
 
-        <!-- View 3: My Private & Shared Journal -->
+        <!-- View 3: My Little Notebook -->
         <section id="view-journal" class="view-section" hidden>
           <div class="section-header">
-            <h2>Mis Reflexiones</h2>
-            <p>Tu diario espiritual personal con todas tus notas guardadas.</p>
+            <h2>📔 Nuestro Cuadernito de Historias</h2>
+            <p>
+              Aquí se guardan todas las notas y recuerdos bonitos que fueron
+              escribiendo después de cada cuento.
+            </p>
           </div>
           <div id="my-journal-list" class="reflections-list"></div>
         </section>
 
-        <!-- View 4: Community / Group Sharing -->
+        <!-- View 4: Family Group -->
         <section id="view-community" class="view-section" hidden>
           <div class="section-header">
-            <h2>Grupo y Comunidad</h2>
+            <h2>👨‍👩‍👧 Familia y Amigos</h2>
             <p>
-              Comparte lecturas y reflexiones con tu círculo de familia, amigos o
-              parroquia.
+              Comparte lo que fueron leyendo con tías, abuelos y amigos que
+              también tienen su librito.
             </p>
           </div>
 
           <div class="group-bar">
             <div>
-              <span class="group-label">Grupo actual:</span>
+              <span class="group-label">Nuestro grupo:</span>
               <strong id="current-group-name">GRUPO-FE-2026</strong>
             </div>
             <form id="group-join-form" class="group-join-form">
               <input
                 type="text"
                 id="group-code-input"
-                placeholder="Código de grupo (ej: FAMILIA-PAZ)"
+                placeholder="Ej: FAMILIA-PAZ"
               />
               <button type="submit" class="btn btn-secondary btn-sm">
                 Cambiar / Unirse
@@ -255,13 +301,14 @@
 
           <div id="community-feed" class="reflections-list"></div>
         </section>
-        <!-- View 5: Interactive Biblical Map -->
+
+        <!-- View 5: Interactive Kid-Friendly Map -->
         <section id="view-map" class="view-section" hidden>
           <div class="section-header">
-            <h2>Mapa de Tierra Santa en Tiempos de Jesús</h2>
+            <h2>🗺️ El Mapita de Jesús</h2>
             <p>
-              Toca cada lugar para descubrir qué enseñó Jesús allí y qué
-              milagros relatan los Evangelios en esa región.
+              ¡Toca cada botoncito del mapa para descubrir dónde estuvo Jesús y
+              qué milagros hizo allí!
             </p>
           </div>
 
@@ -272,46 +319,97 @@
                 viewBox="0 0 420 560"
                 class="holy-land-svg"
                 role="img"
-                aria-label="Mapa histórico de Tierra Santa"
+                aria-label="Mapa ilustrado de los lugares donde estuvo Jesús"
               >
+                <defs>
+                  <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#bfe5f7" />
+                    <stop offset="100%" stop-color="#9ad0ec" />
+                  </linearGradient>
+                  <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e5f2d6" />
+                    <stop offset="50%" stop-color="#f7ecd2" />
+                    <stop offset="100%" stop-color="#f3e1be" />
+                  </linearGradient>
+                </defs>
+
                 <!-- Mar Mediterráneo -->
                 <path
                   d="M0,0 L145,0 C138,75 128,150 112,240 C95,335 72,445 45,560 L0,560 Z"
-                  fill="#dce8ee"
+                  fill="url(#seaGrad)"
                 />
-                <text x="22" y="255" class="map-water-label" transform="rotate(-78 22 255)">
+                <!-- Olitas tiernas en el mar -->
+                <path d="M22,95 q10,-6 20,0 t20,0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                <path d="M30,175 q10,-6 20,0 t20,0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                <path d="M18,325 q10,-6 20,0 t20,0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                <path d="M14,465 q9,-6 18,0 t18,0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+
+                <!-- Barquito -->
+                <g transform="translate(52, 240)">
+                  <path d="M0,12 Q14,22 28,12 L24,6 L4,6 Z" fill="#e08f62" />
+                  <line x1="14" y1="6" x2="14" y2="-12" stroke="#8a5a3a" stroke-width="2" />
+                  <path d="M14,-11 L26,2 L14,2 Z" fill="#fffaf0" />
+                </g>
+
+                <text x="20" y="405" class="map-water-label" transform="rotate(-78 20 405)">
                   MAR MEDITERRÁNEO
                 </text>
 
                 <!-- Tierra firme -->
                 <path
                   d="M145,0 L420,0 L420,560 L45,560 C72,445 95,335 112,240 C128,150 138,75 145,0 Z"
-                  fill="#f4ebd9"
+                  fill="url(#landGrad)"
                 />
 
+                <!-- Colinas suaves -->
+                <path d="M150,70 Q180,45 210,70" fill="none" stroke="#9fc98a" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+                <path d="M165,205 Q195,180 225,205" fill="none" stroke="#d5c095" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                <path d="M325,220 Q355,195 385,220" fill="none" stroke="#d5c095" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                <path d="M135,455 Q168,428 200,455" fill="none" stroke="#d5c095" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                <path d="M332,495 Q365,470 395,495" fill="none" stroke="#d5c095" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+
                 <!-- Regiones -->
-                <text x="200" y="95" class="map-region-label">GALILEA</text>
-                <text x="190" y="245" class="map-region-label">SAMARIA</text>
-                <text x="175" y="405" class="map-region-label">JUDEA</text>
-                <text x="335" y="325" class="map-region-label">PEREA</text>
+                <text x="165" y="42" class="map-region-label">GALILEA</text>
+                <text x="172" y="295" class="map-region-label">SAMARIA</text>
+                <text x="130" y="505" class="map-region-label">JUDEA</text>
+                <text x="330" y="290" class="map-region-label">PEREA</text>
+
+                <!-- Arbolitos y ovejita decorativos -->
+                <text x="342" y="190" font-size="22" aria-hidden="true">🌴</text>
+                <text x="148" y="340" font-size="20" aria-hidden="true">🌿</text>
+                <text x="162" y="480" font-size="22" aria-hidden="true">🐑</text>
+                <text x="345" y="385" font-size="22" aria-hidden="true">🌴</text>
+                <text x="368" y="52" font-size="26" aria-hidden="true">☀️</text>
+                <text x="72" y="46" font-size="24" aria-hidden="true">☁️</text>
 
                 <!-- Mar de Galilea -->
-                <ellipse cx="295" cy="118" rx="18" ry="28" fill="#a8cde0" stroke="#7eaec7" stroke-width="2" />
-                <text x="320" y="122" class="map-small-water">Mar de Galilea</text>
+                <ellipse cx="294" cy="116" rx="22" ry="30" fill="#8fd0ef" stroke="#5faed6" stroke-width="2.5" />
+                <text x="322" y="138" class="map-small-water">Mar de Galilea</text>
 
                 <!-- Río Jordán -->
                 <path
-                  d="M295,146 C292,190 302,235 294,280 C288,315 296,348 292,375"
+                  d="M294,146 C290,192 303,235 294,282 C287,316 296,348 292,376"
                   fill="none"
-                  stroke="#8bbad1"
-                  stroke-width="4"
+                  stroke="#74c0e3"
+                  stroke-width="6"
                   stroke-linecap="round"
                 />
-                <text x="303" y="265" class="map-small-water">Río Jordán</text>
+                <text x="306" y="256" class="map-small-water">Río Jordán</text>
 
                 <!-- Mar Muerto -->
-                <ellipse cx="292" cy="435" rx="20" ry="58" fill="#9bc2d6" stroke="#7eaec7" stroke-width="2" />
-                <text x="320" y="438" class="map-small-water">Mar Muerto</text>
+                <ellipse cx="292" cy="436" rx="22" ry="56" fill="#86c3e2" stroke="#5faed6" stroke-width="2.5" />
+                <text x="320" y="440" class="map-small-water">Mar Muerto</text>
+
+                <!-- Camino punteado entre lugares -->
+                <path
+                  d="M220,416 Q222,395 224,374 Q260,355 280,336 Q245,285 222,238 Q210,198 205,158 Q208,138 215,120 Q245,105 274,92 Q296,94 318,96"
+                  fill="none"
+                  stroke="#e59a5a"
+                  stroke-width="2.5"
+                  stroke-dasharray="5 6"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
 
                 <!-- Pines dinámicos -->
                 <g id="map-pins-layer"></g>
@@ -320,7 +418,7 @@
 
             <aside id="map-detail-panel" class="map-detail-panel">
               <div class="empty-state">
-                Selecciona un punto en el mapa para ver los milagros y palabras de Jesús en ese lugar.
+                ¡Toca un circulito en el mapa para descubrir las historias de ese lugar!
               </div>
             </aside>
           </div>
@@ -329,7 +427,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

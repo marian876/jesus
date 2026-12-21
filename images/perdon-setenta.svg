@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Dos niños dándose un abrazo dulce para perdonarse en un jardín con flores">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3e5fa"/>
+      <stop offset="100%" stop-color="#fff4df"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b5e09d"/>
+      <stop offset="100%" stop-color="#83bd72"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="180" r="190" fill="#fff5c4" opacity="0.48"/>
+  <!-- Soft floating pastel hearts -->
+  <g fill="#f7a0a8" opacity="0.82">
+    <path d="M400,145 C400,128 375,128 375,146 C375,162 400,178 400,178 C400,178 425,162 425,146 C425,128 400,128 400,145 Z"/>
+  </g>
+  <g fill="#ffd46e" opacity="0.85" transform="translate(325,190) scale(0.55)">
+    <path d="M0,0 C0,-17 -25,-17 -25,1 C-25,17 0,33 0,33 C0,33 25,17 25,1 C25,-17 0,-17 0,0 Z"/>
+  </g>
+  <g fill="#bfa8f2" opacity="0.8" transform="translate(475,196) scale(0.52)">
+    <path d="M0,0 C0,-17 -25,-17 -25,1 C-25,17 0,33 0,33 C0,33 25,17 25,1 C25,-17 0,-17 0,0 Z"/>
+  </g>
+  <!-- Olive trees framing both sides -->
+  <g transform="translate(95,210)">
+    <rect x="-14" y="105" width="28" height="145" rx="10" fill="#9c7352"/>
+    <circle cx="-18" cy="70" r="68" fill="#84b87e"/>
+    <circle cx="28" cy="82" r="56" fill="#96c78d"/>
+  </g>
+  <g transform="translate(705,215)">
+    <rect x="-14" y="105" width="28" height="145" rx="10" fill="#9c7352"/>
+    <circle cx="18" cy="70" r="68" fill="#84b87e"/>
+    <circle cx="-28" cy="82" r="56" fill="#96c78d"/>
+  </g>
+  <path d="M0,400 Q240,340 500,385 Q680,350 800,395 L800,600 L0,600 Z" fill="url(#grass)"/>
+  <!-- Shadow beneath hugging children -->
+  <ellipse cx="400" cy="505" rx="115" ry="18" fill="#5e9650" opacity="0.28"/>
+  <!-- Child 1 (left, peach tunic) hugging -->
+  <g transform="translate(352,290)">
+    <path d="M-46,210 L-28,88 Q0,72 30,88 L46,210 Z" fill="#f5a387" stroke="#df8367" stroke-width="3"/>
+    <!-- Head leaning gently inward -->
+    <g transform="rotate(8 0 42)">
+      <circle cx="0" cy="40" r="42" fill="#f3cda4"/>
+      <path d="M-43,36 Q-40,-10 0,-8 Q40,-10 43,36 Q32,12 0,12 Q-32,12 -43,36 Z" fill="#6b442b"/>
+      <circle cx="-38" cy="52" r="16" fill="#6b442b"/>
+      <!-- Happy closed eyes -->
+      <path d="M-18,38 Q-12,32 -6,38" fill="none" stroke="#3f2b20" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M8,38 Q14,32 20,38" fill="none" stroke="#3f2b20" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="-22" cy="49" r="6" fill="#f49b8d" opacity="0.5"/>
+      <circle cx="24" cy="49" r="6" fill="#f49b8d" opacity="0.5"/>
+      <path d="M-8,54 Q2,64 12,54" fill="none" stroke="#8a523c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Hugging arm -->
+    <path d="M18,112 Q66,118 92,108" stroke="#f3cda4" stroke-width="22" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Child 2 (right, sky blue tunic) hugging -->
+  <g transform="translate(448,290)">
+    <path d="M-46,210 L-28,88 Q0,72 28,88 L46,210 Z" fill="#82c4ea" stroke="#5da7d1" stroke-width="3"/>
+    <g transform="rotate(-8 0 42)">
+      <circle cx="0" cy="40" r="42" fill="#eec399"/>
+      <path d="M-42,36 Q-36,-12 4,-8 Q42,-8 43,36 Q30,10 0,10 Q-30,10 -42,36 Z" fill="#4f3322"/>
+      <path d="M-20,38 Q-14,32 -8,38" fill="none" stroke="#3f2b20" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M6,38 Q12,32 18,38" fill="none" stroke="#3f2b20" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="-24" cy="49" r="6" fill="#f49b8d" opacity="0.5"/>
+      <circle cx="22" cy="49" r="6" fill="#f49b8d" opacity="0.5"/>
+      <path d="M-12,54 Q-2,64 8,54" fill="none" stroke="#8a523c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Hugging arm -->
+    <path d="M-18,128 Q-68,136 -96,122" stroke="#eec399" stroke-width="22" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Wildflowers -->
+  <g>
+    <circle cx="195" cy="515" r="10" fill="#fff"/><circle cx="195" cy="515" r="5" fill="#ffd45c"/>
+    <circle cx="245" cy="542" r="8" fill="#ffb8c6"/><circle cx="245" cy="542" r="4" fill="#fff5b8"/>
+    <circle cx="565" cy="520" r="10" fill="#fff"/><circle cx="565" cy="520" r="5" fill="#ffd45c"/>
+    <circle cx="622" cy="545" r="8" fill="#d0c2f7"/><circle cx="622" cy="545" r="4" fill="#fff5b8"/>
+  </g>
+</svg>
